@@ -12,8 +12,8 @@ vim.api.nvim_create_autocmd({ "FocusGained", "TermClose", "TermLeave" }, {
 })
 
 -- C#: resolve namespaces / add missing `using` directives on demand.
--- Auto-`using` on completion is handled by OmniSharp import completion
--- (see ~/.omnisharp/omnisharp.json); this is the manual "Alt+Enter" fallback.
+-- Auto-`using` on completion is handled by Roslyn (unimported-namespace
+-- completions, lua/plugins/dotnet.lua); this is the manual "Alt+Enter" fallback.
 vim.api.nvim_create_autocmd("FileType", {
   group = vim.api.nvim_create_augroup("csharp_namespace_keymap", { clear = true }),
   pattern = "cs",

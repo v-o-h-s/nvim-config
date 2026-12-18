@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual Studio keys in Neovim</title>
+<meta name="claude:search" content="A cheat sheet that maps Visual Studio shortcuts to a Neovim C# setup. An interactive function-key row shows what F2 to F12 do with Shift, Ctrl or Alt held, followed by the F5 build-then-debug flow, a full key table, IntelliSense snippets, Ctrl+. quick actions and the commands to type for things without a key. Dark editor look in Visual Studio purple, like a keyboard shortcut reference card.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f4f8,#141318);--ink:light-dark(#17151c,#ecebf2);--mute:light-dark(#5b5866,#a3a0ae);
+--vs:#68217a;--vs2:light-dark(#efe7f3,#231b2a);--line:light-dark(#d9d5e0,#2e2b36);--panel:light-dark(#fff,#1c1b22);
+--acc:light-dark(#7a4fd6,#b9a6ff);--red:#e5484d;--ok:light-dark(#1a7f4b,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+h1,h2,h3{line-height:1.05;margin:0 0 .4em;font-weight:800}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(26px,3.2vw,36px)}h3{font-size:18px;line-height:1.25}
+p{max-width:68ch}
+code,kbd,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+kbd{display:inline-block;padding:1px 7px;border:1px solid var(--line);border-bottom-width:3px;background:var(--panel);white-space:nowrap}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+/* hero */
+.hero{background:var(--vs);color:#fff}
+.hero p{color:#eadcf0;font-size:18px}
+.mods{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 14px}
+.mods button{font:600 16px Inter,sans-serif;min-height:44px;padding:0 18px;border:2px solid #fff;background:transparent;color:#fff;cursor:pointer}
+.mods button[aria-pressed=true]{background:#fff;color:var(--vs)}
+.mods button:focus-visible,.copy:focus-visible,.key:focus-visible{outline:3px solid #ffd84a;outline-offset:2px}
+.board{background:#1e1e22;padding:clamp(10px,2vw,20px);border:1px solid #000;box-shadow:0 14px 0 #3b1046}
+.keys{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:clamp(3px,.6vw,8px)}
+.key{appearance:none;font:inherit;text-align:left;background:#2c2c33;color:#c9c7d1;border:0;border-bottom:5px solid #111114;padding:8px 6px 10px;min-height:clamp(78px,11vw,124px);display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.key b{font:700 clamp(11px,1.3vw,15px) "JetBrains Mono",monospace;color:#fff}
+.key span{font-size:clamp(9px,1.05vw,13px);line-height:1.2}
+.key.on{background:#3a2a45;color:#fff}
+.key.on b{color:#e7c9ff}
+.key.sel{background:#fff;color:var(--vs)}.key.sel b{color:var(--vs)}
+.key.gap{visibility:hidden}
+.what{margin-top:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:baseline;color:#fff;min-height:3.2em}
+.what .k{font:700 22px "JetBrains Mono",monospace;color:#ffd84a}
+.what .d{font-size:18px;font-weight:600}
+.what .n{grid-column:2;color:#eadcf0;font-size:15px}
+.legend{margin-top:10px;font-size:14px;color:#eadcf0}
+
+/* flow */
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;margin-top:18px}
+.step{padding:16px 14px;border-top:6px solid var(--vs);background:var(--panel);border-right:1px solid var(--line)}
+.step:last-child{border-right:0}
+.step b{display:block;font-size:17px;margin-bottom:4px}
+.step small{color:var(--mute);font-size:14px;display:block}
+.step.bad{border-top-color:var(--red)}
+.note{border-left:4px solid var(--acc);padding:8px 14px;background:var(--vs2);margin-top:16px;max-width:none}
+
+/* tables */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:28px;margin-top:12px}
+table{border-collapse:collapse;width:100%;background:var(--panel)}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:600}
+td:first-child{white-space:nowrap}
+caption{text-align:left;font-weight:800;font-size:18px;padding:0 0 8px}
+
+/* snippets */
+.snips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.snips div{background:var(--panel);padding:10px 12px}
+.snips code{color:var(--acc);font-weight:700;font-size:16px}
+.snips span{display:block;font-size:14px;color:var(--mute)}
+ul{padding-left:1.2em}li{margin:4px 0}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px}
+.alt{background:var(--vs2)}
+.files{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.copy{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border:2px solid var(--vs);background:var(--panel);color:var(--ink);cursor:pointer}
+nav{display:flex;gap:18px;padding:12px max(5vw,16px);background:#4e1760;font-size:15px}
+nav a{color:#fff;text-decoration:none;flex:none}nav a:hover{text-decoration:underline}
+@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr)}.step{border-right:0;border-bottom:1px solid var(--line)}
+.keys{grid-template-columns:repeat(4,minmax(0,1fr))}.key.gap,.key.esc{display:none}.key{min-height:70px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.key{transition:background .12s}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+ <div class="in">
+  <h1>Visual Studio keys in Neovim</h1>
+  <p>Open a <code>.cs</code> or <code>.razor</code> file and these keys work like Visual Studio's. Hold a modifier below to see what the function row does.</p>
+  <div class="mods" role="group" aria-label="Modifier">
+   <button id="m-none" data-m="none" aria-pressed="true">No modifier</button>
+   <button id="m-shift" data-m="shift" aria-pressed="false">Shift</button>
+   <button id="m-ctrl" data-m="ctrl" aria-pressed="false">Ctrl</button>
+   <button id="m-alt" data-m="alt" aria-pressed="false">Alt</button>
+  </div>
+  <div class="board">
+   <div class="keys" id="keys"></div>
+  </div>
+  <div class="what" id="what" aria-live="polite"><span class="k">F5</span><span class="d">Start debugging / Continue</span><span class="n">Builds the project, then starts the debugger. Press it again while stopped to continue.</span></div>
+  <div class="legend">Highlighted keys are mapped for that modifier. Click a key to see what it does.</div>
+ </div>
+</header>
+<nav class="scroll" aria-label="Sections"><a href="#f5">F5 flow</a><a href="#all">All keys</a><a href="#intellisense">IntelliSense</a><a href="#quick">Ctrl+.</a><a href="#different">Still different</a><a href="#commands">Commands</a><a href="#loading">gd finds nothing?</a><a href="#files">Files</a></nav>
+
+<section class="band" id="f5">
+ <div class="in">
+  <h2>F5 builds, then debugs. No dll prompt.</h2>
+  <p>The stock LazyVim setup asked you to type the path to a <code>.dll</code>. Now F5 finds the project and does it all, like Visual Studio.</p>
+  <div class="flow">
+   <div class="step"><b>Save all</b><small>Every changed buffer is written, like VS does before a build.</small></div>
+   <div class="step"><b>Find project</b><small>Nearest <code>.csproj</code> above the open file.</small></div>
+   <div class="step"><b>dotnet build</b><small>Runs in the background; a notification shows progress.</small></div>
+   <div class="step bad"><b>Errors? Error List</b><small>Errors and warnings go to Trouble. Enter jumps to the line. Nothing launches.</small></div>
+   <div class="step"><b>Debugger starts</b><small>Newest <code>bin/Debug/*/App.dll</code> runs under netcoredbg; the debug UI opens.</small></div>
+  </div>
+  <p class="note">F5 again continues while you're stopped at a breakpoint. If your program reads keyboard input (<code>Console.ReadLine</code>), the debugger may not pass your typing to it: use <kbd>Ctrl+F5</kbd>, which runs it in a terminal. <code>ASPNETCORE_ENVIRONMENT</code> is set to Development, same as VS's launch profile default.</p>
+ </div>
+</section>
+
+<section class="band alt" id="all">
+ <div class="in">
+  <h2>Every key, side by side</h2>
+  <p>The Visual Studio keys only exist in C# buffers. The Space keys work too and show up in the which-key menu.</p>
+  <div class="grid2" id="tables"></div>
+ </div>
+</section>
+
+<section class="band" id="intellisense">
+ <div class="in">
+  <h2>IntelliSense behaves like VS now</h2>
+  <div class="cols">
+   <div>
+    <h3>What changed</h3>
+    <ul>
+     <li><kbd>Tab</kbd> commits the highlighted suggestion, as in VS. With the menu closed it jumps to the next snippet field, then indents.</li>
+     <li>Snippets appear after <b>2</b> letters, so <code>cw</code>, <code>if</code> and <code>do</code> pop up without <kbd>Ctrl+Space</kbd>. Everything else still waits for 3 letters to keep the slow CPU responsive.</li>
+    </ul>
+    <h3>Already there</h3>
+    <ul>
+     <li>Types from namespaces you haven't imported show up. Accept one and Roslyn adds the <code>using</code>.</li>
+     <li>Typing <code>.</code> lists members at once. <kbd>Ctrl+Space</kbd> opens the list by hand.</li>
+     <li>The parameter popup appears while you type arguments; <kbd>Ctrl+Shift+Space</kbd> brings it back.</li>
+     <li>Grey inlay hints for inferred types and parameter names (<kbd>Space u h</kbd> toggles them), and reference counts above methods.</li>
+     <li>Brackets close themselves; csharpier formats on save.</li>
+    </ul>
+   </div>
+   <div>
+    <h3>Snippets: type the word, then Tab</h3>
+    <div class="snips" id="snips"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="quick">
+ <div class="in">
+  <h2><kbd>Ctrl+.</kbd> generates the code for you</h2>
+  <p>Put the cursor on the red squiggle or the name and press <kbd>Ctrl+.</kbd> (or <kbd>Alt+Enter</kbd>, or <kbd>Space c a</kbd>). It works in insert mode too. These are Roslyn's own refactorings, the same ones Visual Studio uses.</p>
+  <div class="snips" id="quicks"></div>
+ </div>
+</section>
+
+<section class="band" id="different">
+ <div class="in">
+  <h2>Keys that stay different, and why</h2>
+  <table class="stack">
+   <thead><tr><th>Visual Studio</th><th>Use instead</th><th>Why</th></tr></thead>
+   <tbody id="diff"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band alt" id="commands">
+ <div class="in">
+  <h2>No key for it? Type the command</h2>
+  <p>Commands starting with <code>:</code> are typed in Neovim (press <kbd>:</kbd>, type, Enter). The <code>dotnet</code> ones go in the terminal: <kbd>Alt+t</kbd> opens it, and <kbd>Alt+t</kbd> again hides it.</p>
+  <div class="grid2">
+   <div class="scroll"><table class="stack"><caption>In Neovim</caption><thead><tr><th>Visual Studio</th><th>Type</th><th>Does</th></tr></thead><tbody id="cmd-nvim"></tbody></table></div>
+   <div class="scroll"><table class="stack"><caption>In the terminal</caption><thead><tr><th>Visual Studio</th><th>Type</th><th>Does</th></tr></thead><tbody id="cmd-cli"></tbody></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="loading">
+ <div class="in">
+  <h2>gd and gr find nothing? Roslyn is still loading</h2>
+  <p>Go to definition, references and the colours for methods and types all come from Roslyn. It has to load the whole solution first: on this laptop that takes <b>20 to 60 seconds</b> after you open a <code>.cs</code> file. Until then those keys return nothing and method names stay white.</p>
+  <p class="note">If it never starts working, run <code>:checkhealth vim.lsp</code> to see if Roslyn is attached, then <code>:lsp restart roslyn</code>. In Mujib the cause was the SDK: <code>global.json</code> pins .NET <b>11.0.101</b> and only 10 was installed, so every project failed to load. SDK 11.0.101 now sits in the repo's ignored <code>.dotnet</code> folder, and the normal <code>dotnet</code> command finds it on its own.</p>
+ </div>
+</section>
+
+<section class="band alt" id="files">
+ <div class="in">
+  <h2>Where it lives</h2>
+  <div class="files"><code id="p1">~/.config/nvim/lua/plugins/visual-studio.lua</code><button class="copy" id="c1" data-t="p1">Copy path</button></div>
+  <p>All the keys, the F5 build-and-debug flow and the IntelliSense changes are in this one file. Your other config files are unchanged. Restart Neovim to load it.</p>
+  <p>Shift, Ctrl and Alt with F-keys arrive differently depending on the terminal. Every key is bound under both names (for example <code>&lt;S-F12&gt;</code> and <code>&lt;F24&gt;</code>), so they work in kitty both with and without tmux.</p>
+ </div>
+</section>
+
+<script>
+{
+const F = {
+ none:{F2:["Rename","Renames the symbol everywhere in the solution."],F5:["Start debugging / Continue","Builds the project, then starts the debugger. Press it again while stopped to continue."],F6:["Build solution","Builds the .sln (or .csproj) above the file. Errors open in the Error List."],F8:["Next error","Jumps to the next diagnostic and shows the message."],F9:["Toggle breakpoint","Red dot on the current line."],F10:["Step over","Runs the current line while debugging."],F11:["Step into","Goes into the method call on this line."],F12:["Go to definition","Jumps to where the symbol is defined."]},
+ shift:{F5:["Stop debugging","Ends the debug session."],F6:["Build project","Builds only the project of the current file."],F8:["Previous error","Jumps back to the previous diagnostic."],F9:["QuickWatch","Shows the value of the word under the cursor or the selection."],F11:["Step out","Finishes the current method and returns to its caller."],F12:["Find all references","Lists every use of the symbol, with a preview."]},
+ ctrl:{F5:["Start without debugging","dotnet run in a terminal that stays open after the program exits."],F9:["Conditional breakpoint","Asks for a condition, for example i == 42."],F10:["Run to cursor","Continues until it reaches the cursor line."],F12:["Go to implementation","Jumps from an interface or abstract member to its implementation."]},
+ alt:{F12:["Peek definition","Shows the definition in a popup without leaving the file."]}
+};
+const names = ["Esc","F1","F2","F3","F4","F5","F6","F7","F8","F9","F10","F11","F12"];
+const pre = {none:"",shift:"Shift+",ctrl:"Ctrl+",alt:"Alt+"};
+let mod = "none", sel = "F5";
+const keys = document.getElementById("keys"), what = document.getElementById("what");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function draw(){
+ keys.innerHTML = names.map(n => {
+  const a = F[mod][n];
+  const cls = ["key", a ? "on" : "", n === sel && a ? "sel" : "", n === "Esc" ? "esc" : "", n==="F1"||n==="F3"||n==="F4"||n==="F7" ? "" : ""].join(" ");
+  return `<button class="${cls}" id="k-${n}" data-k="${n}" aria-label="${esc(pre[mod]+n)}${a?": "+esc(a[0]):""}"><b>${n}</b><span>${a?esc(a[0]):""}</span></button>`;
+ }).join("");
+ const a = F[mod][sel];
+ what.innerHTML = a ? `<span class="k">${esc(pre[mod]+sel)}</span><span class="d">${esc(a[0])}</span><span class="n">${esc(a[1])}</span>`
+  : `<span class="k">${esc(pre[mod]+sel)}</span><span class="d">Not mapped</span><span class="n">This key does nothing special in C# files.</span>`;
+}
+document.querySelector(".mods").addEventListener("click", e => {
+ const b = e.target.closest("button"); if(!b) return;
+ mod = b.dataset.m;
+ document.querySelectorAll(".mods button").forEach(x => x.setAttribute("aria-pressed", x === b));
+ if(!F[mod][sel]) sel = Object.keys(F[mod])[0];
+ draw();
+});
+keys.addEventListener("click", e => { const b = e.target.closest(".key"); if(!b) return; sel = b.dataset.k; draw(); document.getElementById("k-"+sel)?.focus(); });
+draw();
+
+const groups = [
+ ["Navigate", [["F12","F12 · gd","Go to definition"],["Alt+F12","Alt+F12 · gK","Peek definition"],["Ctrl+F12","Ctrl+F12 · gI","Go to implementation"],["Shift+F12","Shift+F12 · gr","Find all references"],["Ctrl+T","Ctrl+T · Space sS","Go to all (symbols)"],["Ctrl+,","Ctrl+, · Space ff","Go to file"],["Ctrl+-","Ctrl+- · Ctrl+o","Navigate backward"],["Ctrl+Shift+-","Ctrl+Shift+- · Ctrl+i","Navigate forward"],["Ctrl+Shift+F","Space /","Find in files"],["Ctrl+Shift+H","Space sr","Replace in files"],["Ctrl+Alt+L","Space e","Solution Explorer (file tree)"]]],
+ ["Edit and refactor", [["Ctrl+.","Ctrl+. · Alt+Enter · Space ca","Quick actions"],["F2","F2 · Space rn","Rename"],["Ctrl+Space","Ctrl+Space","Complete word"],["Ctrl+Shift+Space","Ctrl+Shift+Space","Parameter info"],["Ctrl+K, Ctrl+D","Space cf","Format document"],["Ctrl+K, Ctrl+C","gcc · gc","Comment line / selection"],["Tab","Tab","Commit suggestion / snippet field"]]],
+ ["Build, run, errors", [["F6","F6","Build solution"],["Shift+F6","Shift+F6","Build project"],["Ctrl+Shift+B","F6","Build (kitty owns Ctrl+Shift+B)"],["Ctrl+F5","Ctrl+F5 · Space Nr","Start without debugging"],["Hot Reload","Space Nw","dotnet watch"],["Ctrl+\\, E","Space xx","Error List"],["F8","F8 · ]d","Next error"],["Shift+F8","Shift+F8 · [d","Previous error"],["",'Space NT',"Pick the solution Roslyn loads"],["","Space Nx","Restart Roslyn"]]],
+ ["Debug", [["F5","F5","Start debugging / Continue"],["Shift+F5","Shift+F5 · Space dt","Stop debugging"],["Ctrl+Shift+F5","Ctrl+Shift+F5","Restart debugging"],["F9","F9 · Space db","Toggle breakpoint"],["Ctrl+F9","Ctrl+F9 · Space dB","Conditional breakpoint"],["Shift+F9","Shift+F9 · Space de","QuickWatch"],["F10","F10 · Space dO","Step over"],["F11","F11 · Space di","Step into"],["Shift+F11","Shift+F11 · Space do","Step out"],["Ctrl+F10","Ctrl+F10 · Space dC","Run to cursor"],["Debug windows","Space du","Toggle debug UI"]]],
+ ["Test Explorer", [["Ctrl+R, T","Space tr","Run test at cursor"],["","Space tt","Run tests in file"],["Ctrl+R, A","Space tT · Space Nt","Run all tests"],["Ctrl+R, Ctrl+T","Space td","Debug test at cursor"],["Ctrl+E, T","Space ts","Test Explorer"],["","Space to","Test output"]]]
+];
+document.getElementById("tables").innerHTML = groups.map(([g, rows]) =>
+ `<div class="scroll"><table class="stack"><caption>${esc(g)}</caption><thead><tr><th>Visual Studio</th><th>Neovim</th><th>Does</th></tr></thead><tbody>${
+  rows.map(r => `<tr><td>${r[0]?`<kbd>${esc(r[0])}</kbd>`:"—"}</td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`).join("")}</tbody></table></div>`).join("");
+
+const snips = [["prop","auto-property"],["propfull","property + backing field"],["propg","get-only property"],["ctor","constructor"],["cw","Console.WriteLine"],["svm","static void Main"],["for","for loop"],["forr","reverse for loop"],["foreach","foreach loop"],["while","while loop"],["do","do…while"],["if","if block"],["else","else block"],["switch","switch"],["try","try / catch"],["tryf","try / finally"],["class","class"],["interface","interface"],["enum","enum"],["struct","struct"],["namespace","namespace"],["method","method"],["method_async","async method"],["exception","custom exception"],["fact","xUnit [Fact] test"],["using","using block"],["lock","lock block"],["///","summary doc comment"]];
+document.getElementById("snips").innerHTML = snips.map(([k,d]) => `<div><code>${esc(k)}</code><span>${esc(d)}</span></div>`).join("");
+
+const quicks = [["Generate method","call a method that doesn't exist yet"],["Generate class / type","new Foo() when Foo doesn't exist"],["Implement interface","on : IService in a class header"],["Generate constructor","on the class name, pick the fields"],["Create and assign field","on a constructor parameter"],["Add using","on a type Roslyn can't find"],["Extract method","select code first, then Ctrl+.; it asks for the new name"],["Introduce local variable","on an expression"],["Inline variable","on a temporary variable"],["Use expression body","on a one-line method or property"],["Add null checks","on a parameter"],["Generate Equals / GetHashCode","on the class name"],["Remove unnecessary usings","on the greyed-out usings"],["Fix all in document","offered with most fixes"]];
+document.getElementById("quicks").innerHTML = quicks.map(([k,d]) => `<div><code>${esc(k)}</code><span>${esc(d)}</span></div>`).join("");
+
+const diff = [["Ctrl+Shift+B","F6","kitty uses Ctrl+Shift+B to move windows, so Neovim never sees it."],["Ctrl+Shift+F / Ctrl+Shift+H","Space / and Space sr","kitty owns these too (window move, scrollback)."],["Ctrl+K, Ctrl+D (format)","Space cf, or just save","Ctrl+K moves to the window above; a chord on it would add a delay every time."],["Ctrl+R, Ctrl+R (rename)","F2","Ctrl+R is redo in Neovim."],["Ctrl+R, T (tests)","Space tr / Space tt","Same reason: Ctrl+R stays redo."],["IntelliCode grey line suggestions","not installed","Needs an AI completion plugin; it would add lag on every keystroke on this CPU."]];
+document.getElementById("diff").innerHTML = diff.map(r => `<tr>${r.map((c,i) => `<td>${i===0?`<kbd>${esc(c)}</kbd>`:esc(c)}</td>`).join("")}</tr>`).join("");
+
+const cmdN = [["Add new item → Class",":e Customer.cs","New file; then type class and Tab"],["Call hierarchy (Ctrl+K, Ctrl+T)",":Lspsaga incoming_calls","Who calls this method"],["Call hierarchy, outgoing",":Lspsaga outgoing_calls","What this method calls"],["Document Outline",":Lspsaga outline","Members of the file (also Space lo)"],["Switch solution",":Roslyn target","Pick which .sln/.slnx Roslyn loads"],["Restart IntelliSense",":lsp restart roslyn","When Roslyn is stuck (also Space Nx)"],["Is IntelliSense running?",":checkhealth vim.lsp","Shows if Roslyn is attached to this file"],["Error List",":Trouble diagnostics","All errors and warnings (also Space xx)"],["Test Explorer",":Neotest summary","Test tree (also Space ts)"],["Save all",":wa","Write every changed file"],["Extensions",":Lazy","Update or check plugins"],["Tools installer",":Mason","Install or update Roslyn, csharpier, netcoredbg"],["Why is this colour?",":Inspect","Shows the highlight group under the cursor"]];
+const cmdC = [["NuGet: add package","dotnet add package Serilog","Adds a package to the project here"],["NuGet: updates","dotnet list package --outdated","Shows packages with newer versions"],["Add project reference","dotnet add reference ../Other/Other.csproj","Project to project reference"],["Add migration","dotnet ef migrations add Init","Needs the dotnet-ef tool installed"],["Update database","dotnet ef database update","Applies EF migrations"],["Run one test","dotnet test --filter Name~Checkout","Tests whose name contains Checkout"],["Clean solution","dotnet clean","Deletes build output"],["Code cleanup","dotnet format","Applies .editorconfig style to the solution"]];
+const row = r => `<tr><td>${esc(r[0])}</td><td><code>${esc(r[1])}</code></td><td>${esc(r[2])}</td></tr>`;
+document.getElementById("cmd-nvim").innerHTML = cmdN.map(row).join("");
+document.getElementById("cmd-cli").innerHTML = cmdC.map(row).join("");
+
+document.getElementById("c1").addEventListener("click", async e => {
+ const b = e.currentTarget;
+ try { await navigator.clipboard.writeText(document.getElementById(b.dataset.t).textContent); b.textContent = "Copied"; }
+ catch { b.textContent = "Copy blocked: select the path"; }
+ setTimeout(() => b.textContent = "Copy path", 1800);
+});
+}
+</script>
+</body>
+</html>

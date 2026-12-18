@@ -3,7 +3,7 @@
 -- terminal again from inside it.
 local function float_term()
   Snacks.terminal.toggle(nil, {
-    win = { position = "float", border = "rounded", width = 0.85, height = 0.8 },
+    win = { position = "float", border = "single", width = 0.85, height = 0.8 },
   })
 end
 

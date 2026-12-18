@@ -50,10 +50,21 @@ return {
     "MeanderingProgrammer/render-markdown.nvim",
     -- LazyVim's markdown extra lazy-loads this on ft=markdown only; add ipynb
     -- so it also loads for notebook buffers (ft lists from both specs merge)
-    ft = { "markdown", "ipynb" },
+    ft = { "markdown", "ipynb", "octo" },
     opts = {
-      file_types = { "markdown", "ipynb" },
+      -- octo: PR/issue bodies get headings, lists, bold, code rendered
+      file_types = { "markdown", "ipynb", "octo" },
       latex = { enabled = true },
+      overrides = {
+        filetype = {
+          -- octo bodies are read, not edited: keep the cursor line rendered
+          -- too (default concealcursor "" showed raw HTML/markdown there)
+          octo = {
+            anti_conceal = { enabled = false },
+            win_options = { concealcursor = { rendered = "nc" } },
+          },
+        },
+      },
     },
   },
 }

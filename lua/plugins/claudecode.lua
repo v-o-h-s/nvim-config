@@ -4,6 +4,11 @@ return {
     dependencies = { "folke/snacks.nvim" },
     config = function()
       require("claudecode").setup({
+        -- <leader>as with Claude closed launches it and queues the selection.
+        -- Claude takes >10s to boot (plugins/MCP servers), so the defaults
+        -- (10s connect, 5s queue) dropped it with "Connection timeout".
+        connection_timeout = 60000,
+        queue_timeout = 60000,
         diff_opts = {
           layout = "vertical", -- side-by-side diff split
           open_in_new_tab = true, -- open the diff in its own tab
@@ -24,17 +29,13 @@ return {
       -- <C-s>, and Snacks also gives you double-<Esc>.
       vim.keymap.set("t", "<C-s>", "<C-\\><C-n>", { desc = "Exit terminal mode (scroll mode)" })
 
-      -- Scroll keys + big scrollback, scoped to Snacks terminals (which is what
-      -- the Claude window is) instead of every terminal buffer.
+      -- Claude runs full-screen, so its history lives inside Claude, not in the
+      -- nvim buffer. Scroll it with PageUp/PageDown or the mouse wheel while
+      -- typing (terminal mode) -- don't map those keys here or Claude never sees them.
       vim.api.nvim_create_autocmd("FileType", {
         pattern = "snacks_terminal",
         callback = function(ev)
           vim.bo[ev.buf].scrollback = 100000
-          local opts = { buffer = ev.buf, silent = true }
-          -- One keypress to read history: <PageUp> leaves insert mode AND pages
-          -- up, so you don't have to know the modal dance. From there keep
-          -- pressing PageUp/PageDown (or <C-u>/<C-d>); press i to chat again.
-          vim.keymap.set("t", "<PageUp>", "<C-\\><C-n><C-b>", vim.tbl_extend("force", opts, { desc = "Claude: scroll up" }))
         end,
       })
     end,

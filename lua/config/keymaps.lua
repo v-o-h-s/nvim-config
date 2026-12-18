@@ -2,6 +2,9 @@
 -- Default keymaps that are always set: https://github.com/LazyVim/LazyVim/blob/main/lua/lazyvim/config/keymaps.lua
 -- Add any additional keymaps here
 
+-- ── Escape insert mode ────
+vim.keymap.set("i", "jk", "<Esc>", { desc = "Exit insert mode" })
+
 -- ── Tab management ────
 vim.keymap.set("n", "<leader>tn", ":tabnew<CR>", { desc = "New tab" })
 vim.keymap.set("n", "<leader>tl", ":tabn<CR>", { desc = "Next tab" })
@@ -10,7 +13,7 @@ vim.keymap.set("n", "<leader>tq", ":tabclose<CR>", { desc = "Close tab" })
 vim.keymap.set("n", "<leader>tmh", ":-tabmove<CR>", { desc = "Move tab left" })
 vim.keymap.set("n", "<leader>tml", ":+tabmove<CR>", { desc = "Move tab right" })
 
--- ── Resize splits (works for explorer and opencode panels) ────
+-- ── Resize splits (works for explorer and terminal panels) ────
 -- Move cursor to the panel first with Ctrl+h/l, then use these
 vim.keymap.set("n", "<A-Left>",  "<C-w>5<", { desc = "Shrink window width" })
 vim.keymap.set("n", "<A-Right>", "<C-w>5>", { desc = "Grow window width" })

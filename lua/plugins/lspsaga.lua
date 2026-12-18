@@ -8,7 +8,7 @@ return {
   config = function()
     require("lspsaga").setup({
       ui = {
-        border = "rounded",
+        border = "single",
         title = true,
         winblend = 0,
         expand = "",
@@ -44,6 +44,24 @@ return {
       },
     })
 
+    -- Inject a "Rename (current file)" entry into the code action list
+    local codeaction = require("lspsaga.codeaction")
+    local orig_send_request = codeaction.send_request
+    codeaction.send_request = function(self, main_buf, options, callback)
+      orig_send_request(self, main_buf, options, function(tuples, enriched_ctx)
+        table.insert(tuples, {
+          "buffer-rename",
+          {
+            title = "Rename (current file)",
+            action = function()
+              vim.cmd("Lspsaga rename")
+            end,
+          },
+        })
+        callback(tuples, enriched_ctx)
+      end)
+    end
+
     local keymap = vim.keymap.set
 
     -- Peek definition (opens in floating popup)
@@ -58,8 +76,11 @@ return {
     -- Code actions
     keymap({ "n", "v" }, "<leader>ca", "<Cmd>Lspsaga code_action<CR>", { desc = "Code action" })
 
-    -- Rename
-    keymap("n", "<leader>rn", "<Cmd>Lspsaga rename<CR>", { desc = "Rename" })
+    -- Rename (current file only)
+    keymap("n", "<leader>rn", "<Cmd>Lspsaga rename<CR>", { desc = "Rename (current file)" })
+
+    -- Rename (project-wide)
+    keymap("n", "<leader>rN", "<Cmd>Lspsaga rename ++project<CR>", { desc = "Rename (project-wide)" })
 
     -- Show outline
     keymap("n", "<leader>lo", "<Cmd>Lspsaga outline<CR>", { desc = "Outline" })

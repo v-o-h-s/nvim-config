@@ -1,61 +1,55 @@
+-- "sharp": grey UI + coloured code (colors/sharp.lua), square borders.
+-- The previous rose-pine glass setup is in theme-glass.lua.bak.
+local c = {
+  bg = "#141414", bg1 = "#1b1b1b", bg3 = "#2d2d2d", line = "#333333",
+  fg0 = "#f2f2f2", fg = "#cfcfcf", fg1 = "#a6a6a6", fg2 = "#7a7a7a", fg3 = "#555555",
+}
+
+local lualine_theme = {
+  normal = { a = { fg = c.bg, bg = "#cfcfcf", gui = "bold" }, b = { fg = c.fg, bg = c.bg3 }, c = { fg = c.fg2, bg = c.bg1 } },
+  insert = { a = { fg = c.bg, bg = "#98c379", gui = "bold" } },
+  visual = { a = { fg = c.bg, bg = "#c3a6e6", gui = "bold" } },
+  replace = { a = { fg = c.bg, bg = "#e06c75", gui = "bold" } },
+  command = { a = { fg = c.bg, bg = "#f0a875", gui = "bold" } },
+  inactive = { a = { fg = c.fg3, bg = c.bg1 }, b = { fg = c.fg3, bg = c.bg1 }, c = { fg = c.fg3, bg = c.bg1 } },
+}
+
 return {
-  -- ── Rose Pine — glassmorphism base ─────────────────────────
+  { "LazyVim/LazyVim", opts = { colorscheme = "sharp" } },
+
+  -- square status line, no powerline arrows
   {
-    "rose-pine/neovim",
-    name = "rose-pine",
-    priority = 1000,
-    opts = {
-      variant = "moon",
-      dark_variant = "moon",
-      dim_inactive_windows = false,
-      styles = {
-        bold = true,
-        italic = false,
-        transparency = true, -- kitty's frosted background shows through
-      },
-    },
-    init = function()
-      -- Glass polish on top of any colorscheme
-      vim.api.nvim_create_autocmd("ColorScheme", {
-        group = vim.api.nvim_create_augroup("glass_ui", { clear = true }),
-        callback = function()
-          local hl = vim.api.nvim_set_hl
-          -- Floats: transparent with soft white borders
-          hl(0, "NormalFloat", { bg = "NONE" })
-          hl(0, "FloatBorder", { fg = "#b0b8c5", bg = "NONE" })
-          hl(0, "FloatTitle", { fg = "#ffffff", bg = "NONE", bold = true })
-          hl(0, "WinSeparator", { fg = "#3c4048", bg = "NONE" })
-          -- Popup menu: solid for readability, white chip selection
-          hl(0, "Pmenu", { bg = "#1e2124", fg = "#b0b8c5" })
-          hl(0, "PmenuSel", { bg = "#ffffff", fg = "#16181a", bold = true })
-          hl(0, "PmenuSbar", { bg = "#1e2124" })
-          hl(0, "PmenuThumb", { bg = "#515763" })
-          -- Editor chrome
-          hl(0, "CursorLine", { bg = "#393a3c" }) -- ~15% white wash, glass highlight
-          hl(0, "LineNr", { fg = "#515763", bg = "NONE" })
-          hl(0, "CursorLineNr", { fg = "#ffffff", bg = "NONE", bold = true })
-          hl(0, "SignColumn", { bg = "NONE" })
-          -- lsp-lens virtual text (reference/implementation counts): white-grey
-          hl(0, "LspLens", { fg = "#c8c8c8", bg = "NONE", italic = false })
-          -- Keywords
-          hl(0, "Keyword", { fg = "#e5c1bd" })
-          hl(0, "@keyword", { fg = "#e5c1bd" })
-          -- Variables
-          hl(0, "@variable", { fg = "#a3d9c9" })
-          hl(0, "@variable.builtin", { fg = "#f0a868" })
-          -- Pickers (telescope / snacks) follow the float glass look
-          hl(0, "TelescopeBorder", { fg = "#b0b8c5", bg = "NONE" })
-          hl(0, "TelescopeNormal", { bg = "NONE" })
-          hl(0, "SnacksPickerBorder", { fg = "#b0b8c5", bg = "NONE" })
-          hl(0, "SnacksNormal", { bg = "NONE" })
-        end,
-      })
+    "nvim-lualine/lualine.nvim",
+    opts = function(_, opts)
+      opts.options = opts.options or {}
+      opts.options.theme = lualine_theme
+      opts.options.section_separators = { left = "", right = "" }
+      opts.options.component_separators = { left = "│", right = "│" }
     end,
   },
+
+  -- square borders for the floats that don't follow 'winborder'
   {
-    "LazyVim/LazyVim",
+    "folke/noice.nvim",
     opts = {
-      colorscheme = "rose-pine",
+      views = {
+        cmdline_popup = { border = { style = "single" } },
+        popupmenu = { border = { style = "single" } },
+        confirm = { border = { style = "single" } },
+        mini = { win_options = { winblend = 0 } },
+      },
+      presets = { lsp_doc_border = true },
+    },
+  },
+  { "folke/which-key.nvim", opts = { win = { border = "single" } } },
+  {
+    "saghen/blink.cmp",
+    opts = {
+      completion = {
+        menu = { border = "single" },
+        documentation = { window = { border = "single" } },
+      },
+      signature = { window = { border = "single" } },
     },
   },
 }

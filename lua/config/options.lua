@@ -81,3 +81,6 @@ vim.g.loaded_ruby_provider = 0
 vim.g.loaded_node_provider = 0
 -- Python provider: dedicated venv (pynvim, jupyter_client, jupytext) for molten/notebooks
 vim.g.python3_host_prog = vim.fn.expand("~/.venvs/neovim/bin/python")
+
+-- sharp look: square borders on every float that defers to winborder (snacks, blink, lsp hover)
+vim.o.winborder = "single"
